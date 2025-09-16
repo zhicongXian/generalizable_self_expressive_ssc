@@ -11,3 +11,4 @@ wand_visualization/
 __pycache__/
 models/__pycache__
 wandb
+.idea
