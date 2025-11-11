@@ -2,7 +2,7 @@
 
 CONFIG = {
     # Base setup (unspecified refers to not specified in original paper):
-    "model_name": "model",
+    "model_name": "model_hopkin155",
     "pretraining_epochs": 50,  # unspecified
     "full_epochs": 50,  # unspecified
     "learning_rate": 0.00025,  # original paper used 0.001
@@ -22,7 +22,7 @@ CONFIG = {
     "include_partial_sequences_train": True,  # Train set also includes partial versions of sequences, True to include
     "include_partial_sequences_val": True,  # Validation set also includes partial versions of sequences, True to include
     "strict_sequence_train_val_split": True,  # Enforces, that associated partial sequences are not mixed between train and val data
-    "train_data": "Hopkins155",  # Options: Hopkins155, Hopkins12, KT3DMoSeg
+    "train_data": "KT3DMoSeg",#"Hopkins155",  # Options: Hopkins155, Hopkins12, KT3DMoSeg
     "additional_val_data": None,  # Options: None, Hopkins155, Hopkins12, KT3DMoSeg
     "generate_video_from_last_val_run": False,  # Generates video of point clusters on top of original video in last val run
     "w_ortho": 0.0,  # weight for orthogonality loss

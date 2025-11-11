@@ -215,10 +215,11 @@ class KT3DMoSeg(Dataset):
 
                     base_time = torch.arange(num_frames)
                     time_vectors = base_time.unsqueeze(0).expand(num_points, -1)
-
+                    seq_name = mat_file.split(".")[0]
                     self.sequence_data.append(
                         {
                             "name": mat_file,
+                            "seq_name": seq_name,
                             "trajectories": coords.astype(np.float32),
                             "times": time_vectors,
                             "labels": labels_load.astype(np.int64),
@@ -246,6 +247,7 @@ class KT3DMoSeg(Dataset):
         labels = seq_info["labels"]
         seq_name = seq_info["name"]
         time_vectors = seq_info["times"]
+        seq_name = seq_info["seq_name"]
 
         trajectories_tensor = torch.tensor(trajectories, dtype=torch.float32)
         labels_tensor = torch.tensor(labels, dtype=torch.long)
@@ -259,6 +261,7 @@ class KT3DMoSeg(Dataset):
             "times": time_tensor,
             "name": seq_name,
             "num_clusters": num_clusters,
+            "seq_name": seq_name
         }
 
 

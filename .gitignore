@@ -12,3 +12,5 @@ __pycache__/
 models/__pycache__
 wandb
 .idea
+out/results
+out/models.zip

@@ -11,6 +11,7 @@ from training_unsupervised import train_model_unsupervised
 from sweep import load_sweep_config
 from inference import perform_inference
 from config import CONFIG
+from typing_extensions import Annotated
 
 app = typer.Typer()
 
@@ -52,7 +53,7 @@ def validate_data_directories():
 
 
 @app.command()
-def train(sweep: bool = False, unsupervised: bool = False):
+def train(sweep: Annotated[bool, typer.Option("--sweep")] = False, unsupervised: Annotated[bool, typer.Option("--unsupervised")]  = False):
     setup_directories()
     validate_data_directories()
 

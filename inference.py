@@ -3,7 +3,7 @@ import os
 import torch
 import torch.nn.functional as F
 from models.trajectory_embedder import TrajectoryEmbeddingModel
-from datasets import load_dataset, get_train_val_loaders
+from datasets import load_dataset, get_train_val_loaders, KT3DMoSeg
 from torch.utils.data import DataLoader
 from sklearn.cluster import AgglomerativeClustering, KMeans, SpectralClustering
 from sklearn.metrics.cluster import contingency_matrix
@@ -15,7 +15,7 @@ import cv2
 
 
 def load_model(load_path="model_supervised.pth"):
-    model = TrajectoryEmbeddingModel()
+    model = TrajectoryEmbeddingModel(include_transformer_encdoder=True)
 
     target_device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     state_dict = torch.load(load_path, map_location=target_device)
@@ -321,3 +321,23 @@ def perform_inference(model_name: str, config):
         generate_video=True,
         model_name=model_name,
     )
+
+def load_trajectory_data():
+    dataset = KT3DMoSeg("./data/KT3DMoSeg/")
+    loaded_data = torch.utils.data.DataLoader(
+        dataset,
+        batch_size=1,
+        shuffle=False,
+        num_workers=1,
+        pin_memory=True,
+    )
+    return loaded_data
+
+def main():
+    model = load_model("out/models/model_kt3dmoseg-20251022T203329-0.pth")
+    data = load_trajectory_data()
+    error_rate = compare_all_clustering_methods(model, data)
+
+
+if __name__ == '__main__':
+    main()
